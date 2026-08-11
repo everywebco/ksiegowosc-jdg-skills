@@ -47,6 +47,7 @@ a nie tylko w jednym narzędziu. Zobacz [Instalacja](#instalacja).
 | `jdg-faktury-ksef` | faktury i Krajowy System e-Faktur |
 | `jdg-vat` | zwolnienie podmiotowe, rejestracja, JPK_V7, import usług, VAT-UE |
 | `jdg-ryczalt-pit28` | rozliczenie roczne, ulgi dostępne i niedostępne, zamknięcie roku |
+| `jdg-kontrola` | wezwanie z US, czynności sprawdzające, kontrola podatkowa i celno-skarbowa, czynny żal, przedawnienie (+ skrypt) |
 
 Maszynowo czytelny indeks zestawu: [`skills.json`](skills.json).
 
@@ -118,6 +119,7 @@ z dowolnym modelem jako kontekst. Skrypty w `scripts/` uruchamia się samodzieln
 ```bash
 python3 skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --dane dane.json
 python3 skills/jdg-zus/scripts/skladka_zdrowotna.py --rok 2026 --przychody 25000 25000
+python3 skills/jdg-kontrola/scripts/oblicz_terminy.py --doreczenie 2026-04-24 --dni 14
 ```
 
 ## Jak z tego korzystać
@@ -129,6 +131,7 @@ Skille uruchamiają się same, gdy zadasz pytanie z ich zakresu. Przykłady:
 - „Jaka stawka ryczałtu dla wdrożenia i utrzymania aplikacji webowej?"
 - „Kupiłem subskrypcję Figmy — mam jakieś obowiązki w VAT?"
 - „Przekroczyłem 60 000 zł przychodu, co ze składką zdrowotną?"
+- „Dostałem wezwanie z urzędu skarbowego — co teraz?"
 
 **Instaluj cały komplet.** Skille odwołują się do siebie nawzajem — w szczególności wszystkie
 kwoty pochodzą z `jdg-parametry`, więc pojedynczy skill wyrwany z zestawu będzie odsyłał
@@ -145,6 +148,7 @@ ostrzegawczy.
 python3 scripts/waliduj_skille.py                                          # zgodność ze standardem
 python3 skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --self-test   # testy wyliczeń
 python3 skills/jdg-zus/scripts/skladka_zdrowotna.py --self-test
+python3 skills/jdg-kontrola/scripts/oblicz_terminy.py --self-test
 ```
 
 Walidator sprawdza m.in., czy frontmatter nie wyszedł poza standard i czy w treści nie pojawiła

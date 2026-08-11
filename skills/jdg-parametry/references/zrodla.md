@@ -14,6 +14,8 @@ NBP) → portale informacyjne**. Portale księgowe traktuj wyłącznie jako trop
 | ustawa o sus | Ustawa z 13.10.1998 o systemie ubezpieczeń społecznych |
 | Prawo przedsiębiorców | Ustawa z 6.03.2018 — Prawo przedsiębiorców |
 | Ordynacja podatkowa | Ustawa z 29.08.1997 — Ordynacja podatkowa |
+| KKS | Ustawa z 10.09.1999 — Kodeks karny skarbowy |
+| ustawa o KAS | Ustawa z 16.11.2016 o Krajowej Administracji Skarbowej |
 
 Zawsze czytaj **tekst ujednolicony na dzień**, którego dotyczy sprawa — przepisy podatkowe
 zmieniają się w trakcie roku, a ISAP pokazuje wersje historyczne.
@@ -32,6 +34,8 @@ zmieniają się w trakcie roku, a ISAP pokazuje wersje historyczne.
 | CEIDG — wpis, zmiana formy opodatkowania, zawieszenie | biznes.gov.pl / ceidg.gov.pl |
 | Biała lista podatników VAT, status kontrahenta | podatki.gov.pl — wykaz podatników VAT |
 | VIES — weryfikacja numeru VAT UE kontrahenta | ec.europa.eu/taxation_customs/vies |
+| Korespondencja z urzędem, czynny żal, pisma ogólne | e-Urząd Skarbowy na podatki.gov.pl |
+| Adres do doręczeń elektronicznych i harmonogram obowiązku | edoreczenia.gov.pl, biznes.gov.pl |
 
 ## Coroczna aktualizacja parametrów
 

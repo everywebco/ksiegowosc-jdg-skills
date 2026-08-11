@@ -26,6 +26,7 @@ przed zmianą treści merytorycznej.
 python3 scripts/waliduj_skille.py
 python3 skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --self-test
 python3 skills/jdg-zus/scripts/skladka_zdrowotna.py --self-test
+python3 skills/jdg-kontrola/scripts/oblicz_terminy.py --self-test
 python3 scripts/zbuduj_paczki.py --tylko-indeks
 python3 -c "import json;[json.load(open(p)) for p in ['.claude-plugin/marketplace.json','.claude-plugin/plugin.json','skills.json']];print('JSON OK')"
 ```
