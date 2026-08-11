@@ -9,7 +9,7 @@ metadata:
   rok-podatkowy: "2026"
   zakres: jdg-ryczalt
   status: eksperymentalny
-  wersja: "0.3.0"
+  wersja: "0.4.0"
   repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
