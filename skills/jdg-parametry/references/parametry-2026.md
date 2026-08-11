@@ -177,7 +177,26 @@ podatki.gov.pl), symbol formularza **PPE**.
 
 ---
 
-## 9. Czego tu celowo nie ma
+## 9. Kwoty sankcyjne i porządkowe
+
+Potrzebne przy kontroli i czynnościach sprawdzających (skill `jdg-kontrola`). **Żadnej z tych
+pozycji nie udało się potwierdzić w źródle pierwotnym na 2026 r.** — nie podawaj ich
+użytkownikowi z pamięci modelu.
+
+| Pozycja | Podstawa | Jak ustalić |
+| --- | --- | --- |
+| Górna granica **kary porządkowej** | art. 262 Ordynacji podatkowej | kwota waloryzowana — obwieszczenie Ministra Finansów w Monitorze Polskim na dany rok |
+| Próg oddzielający **wykroczenie skarbowe** od przestępstwa skarbowego | art. 53 KKS | wielokrotność minimalnego wynagrodzenia z pkt 1 — mnożnik sprawdź w ISAP |
+| Granice **grzywny za wykroczenie skarbowe** i maksimum **mandatu karnego skarbowego** | art. 48 KKS | jw. — mnożniki były zmieniane, czytaj brzmienie na dzień czynu |
+| Próg samodzielnej korekty deklaracji przez organ w czynnościach sprawdzających | art. 274 § 1 pkt 1 Ordynacji | kwota ustawowa — sprawdź w ISAP |
+
+> ⚠️ **Do zweryfikowania:** przy karach karnych skarbowych znaczenie ma minimalne wynagrodzenie
+> **z dnia popełnienia czynu**, a nie z dnia orzekania — przy sprawach z lat poprzednich sięgnij
+> po plik parametrów dla właściwego roku.
+
+---
+
+## 10. Czego tu celowo nie ma
 
 - Odsetek za zwłokę i opłaty prolongacyjnej — zmieniają się w ciągu roku wraz ze stopą
   lombardową; sprawdzaj na bieżąco w kalkulatorze na podatki.gov.pl.

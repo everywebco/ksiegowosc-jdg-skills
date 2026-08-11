@@ -1,6 +1,6 @@
 {
   "nazwa": "ksiegowosc-jdg-skills",
-  "wersja": "0.2.0",
+  "wersja": "0.3.0",
   "standard": "agent-skills",
   "jezyk": "pl",
   "jurysdykcja": "PL",
@@ -26,6 +26,14 @@
       "licencja": "MIT",
       "ma_skrypty": false,
       "ma_materialy": false
+    },
+    {
+      "nazwa": "jdg-kontrola",
+      "sciezka": "skills/jdg-kontrola",
+      "opis": "Kontrola i czynności sprawdzające w JDG na ryczałcie — co zrobić po wezwaniu z urzędu skarbowego, czym różnią się czynności sprawdzające, kontrola podatkowa, kontrola celno-skarbowa i postępowanie podatkowe, zawiadomienie i upoważnienie do kontroli, prawa kontrolowanego, protokół i zastrzeżenia w 14 dni, korekta deklaracji, czynny żal z KKS, kara porządkowa, przedawnienie zobowiązania, ewidencja i JPK na żądanie organu, kontrola ZUS. Użyj przy pytaniach \"dostałem wezwanie z urzędu skarbowego\", \"urząd pyta o fakturę kontrahenta\", \"mam kontrolę podatkową\", \"czy składać czynny żal\", \"ile lat wstecz mogą mnie sprawdzić\", \"kontrola ZUS w firmie\".",
+      "licencja": "MIT",
+      "ma_skrypty": true,
+      "ma_materialy": true
     },
     {
       "nazwa": "jdg-parametry",

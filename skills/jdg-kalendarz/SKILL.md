@@ -9,7 +9,7 @@ metadata:
   rok-podatkowy: "2026"
   zakres: jdg-ryczalt
   status: eksperymentalny
-  wersja: "0.2.0"
+  wersja: "0.3.0"
   repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
@@ -85,6 +85,7 @@ roboczy.
 | Przekroczenie limitu 2 mln EUR | utrata prawa do ryczałtu **od roku następnego** |
 | Niezapłacona faktura po 90 dniach | ulga na złe długi — `jdg-ryczalt-podatek` |
 | Zawieszenie działalności | brak składek, ale przychody mogą nadal powstawać — `jdg-zus` |
+| Wezwanie z urzędu skarbowego lub zawiadomienie o kontroli | policz termin od doręczenia i ustal tryb — `jdg-kontrola` |
 
 ## Automatyzacja przypomnień
 
@@ -105,8 +106,13 @@ Sensowny minimalny zestaw powtarzalnych przypomnień w kalendarzu:
 3. **Skoryguj dokumenty** — ewidencję, JPK_V7, DRA, PIT-28.
 4. **Rozważ czynny żal** (art. 16 KKS) — składany przed ujawnieniem czynu przez organ, wraz
    z zapłatą należności. Przy samej korekcie deklaracji z zapłatą czynny żal zwykle nie jest
-   wymagany, ale przy niezłożeniu deklaracji w terminie — tak.
+   wymagany, ale przy niezłożeniu deklaracji w terminie — tak. Kryteria wyboru i szkielet
+   pisma — `jdg-kontrola`.
 5. **Nie cofaj się z datą wsteczną w dokumentach** — to pogarsza sytuację.
+
+Jeżeli urząd odezwał się pierwszy — nie zaczynaj od korekty, tylko od ustalenia trybu
+i terminu (`jdg-kontrola`). Po rozpoczęciu czynności przez organ część możliwości naprawczych
+jest już zamknięta.
 
 Przy istotnych kwotach lub kilku miesiącach zaległości skieruj użytkownika do doradcy
 podatkowego zamiast prowadzić go samodzielnie.

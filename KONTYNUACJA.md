@@ -199,6 +199,7 @@ Stare pliki parametrów **zostawiamy** — są potrzebne do rozliczeń i korekt 
    python3 scripts/waliduj_skille.py
    python3 skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --self-test
    python3 skills/jdg-zus/scripts/skladka_zdrowotna.py --self-test
+   python3 skills/jdg-kontrola/scripts/oblicz_terminy.py --self-test
    python3 scripts/zbuduj_paczki.py --tylko-indeks    # odświeża skills.json
    python3 -c "import json;[json.load(open(p)) for p in ['.claude-plugin/marketplace.json','.claude-plugin/plugin.json','skills.json']];print('JSON OK')"
    ```
@@ -223,9 +224,14 @@ Kolejność odzwierciedla użyteczność, nie trudność.
 **Blisko:**
 - uzupełnienie `jdg-parametry` o kolejne lata i weryfikacja obecnych danych w źródłach
   pierwotnych,
-- skill o kontroli i czynnościach sprawdzających (co robić, gdy przychodzi wezwanie z US),
+- potwierdzenie w źródłach pierwotnych kwot sankcyjnych z `parametry-<rok>.md` (kara porządkowa,
+  progi i grzywny z KKS) — dziś oznaczone jako niepotwierdzone,
 - rozbudowa `references/` przy `jdg-ryczalt-stawka` o zestawienie interpretacji indywidualnych
   dla usług IT.
+
+**Zrobione:**
+- `jdg-kontrola` — czynności sprawdzające, kontrola podatkowa i celno-skarbowa, czynny żal,
+  przedawnienie, terminy (skrypt `oblicz_terminy.py`).
 
 **Dalej:**
 - osobny zestaw skilli `jdg-skala-*` / `jdg-liniowy-*` (skala podatkowa i podatek liniowy,

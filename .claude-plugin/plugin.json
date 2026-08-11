@@ -1,7 +1,7 @@
 {
   "name": "jdg-ryczalt",
   "displayName": "JDG — ryczałt od przychodów ewidencjonowanych",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Eksperymentalny zestaw skilli do samodzielnego prowadzenia jednoosobowej działalności gospodarczej na ryczałcie ewidencjonowanym: wybór stawki, ewidencja przychodów, wyliczenie podatku, składki ZUS, VAT, KSeF, PIT-28 i kalendarz obowiązków. Nie stanowi porady podatkowej.",
   "author": {
     "name": "everywebco",
