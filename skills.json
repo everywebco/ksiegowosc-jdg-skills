@@ -84,6 +84,14 @@
       "ma_materialy": true
     },
     {
+      "nazwa": "jdg-samochod",
+      "sciezka": "skills/jdg-samochod",
+      "opis": "Samochód i podróże służbowe w JDG na ryczałcie ewidencjonowanym — czy auto na firmę ma sens, skoro nie ma kosztów uzyskania przychodu, odliczenie VAT 50% i 100%, zgłoszenie VAT-26, ewidencja przebiegu pojazdu, leasing operacyjny i wykup, samochód prywatny używany w działalności, wpis do wykazu środków trwałych, sprzedaż i wycofanie auta z firmy, korekta VAT z art. 90b, PCC przy kupnie od osoby prywatnej, delegacje, diety i noclegi. Zawiera skrypt liczący korektę VAT. Użyj przy pytaniach \"czy kupić samochód na firmę\", \"ile VAT odliczę od auta\", \"leasing na ryczałcie\", \"sprzedaję firmowy samochód\", \"czy muszę prowadzić kilometrówkę\", \"wykup z leasingu\", \"delegacja i diety na ryczałcie\".",
+      "licencja": "MIT",
+      "ma_skrypty": true,
+      "ma_materialy": true
+    },
+    {
       "nazwa": "jdg-vat",
       "sciezka": "skills/jdg-vat",
       "opis": "VAT w jednoosobowej działalności — zwolnienie podmiotowe i jego limit, wyłączenia ze zwolnienia (m.in. doradztwo, usługi prawnicze), rejestracja VAT-R, moment utraty zwolnienia i powrotu do niego, JPK_V7M i V7K, VAT-UE i informacje podsumowujące, import usług i odwrotne obciążenie (SaaS z zagranicy), miejsce świadczenia usług, biała lista, split payment, odliczanie VAT od samochodu. Użyj przy pytaniach \"czy muszę być vatowcem\", \"limit VAT\", \"VAT od usług z zagranicy\", \"kupuję subskrypcję w USA\", \"faktura dla klienta z UE\".",

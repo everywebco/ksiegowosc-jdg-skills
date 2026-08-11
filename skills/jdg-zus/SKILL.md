@@ -97,6 +97,12 @@ Dwa warianty:
    (dostępna, jeśli prowadziłeś działalność przez cały poprzedni rok). Wygodna przy
    nierównomiernych przychodach, ale wymaga wyrównania.
 
+> ⚠️ **Do zweryfikowania:** nie udało się potwierdzić, jak do podstawy wymiaru składki
+> zdrowotnej ryczałtowca wchodzą **przychody ze sprzedaży środków trwałych** — od 2025 r.
+> obowiązują w tym zakresie przepisy szczególne. Zanim doliczysz do przychodu sprzedaż firmowego
+> auta czy sprzętu (`jdg-samochod`), sprawdź aktualne zasady w ZUS i w ustawie o świadczeniach
+> opieki zdrowotnej. Jednorazowa sprzedaż potrafi przesunąć podatnika do wyższego progu.
+
 W obu wariantach **rozliczenie roczne** liczy składkę od progu właściwego dla przychodu za
 **cały rok** i wyrównuje różnicę: dopłata albo nadpłata (zwrot na wniosek, składany
 elektronicznie, przy braku zaległości). Rozliczenie roczne składasz w **dokumencie DRA za

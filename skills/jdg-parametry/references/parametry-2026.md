@@ -196,7 +196,27 @@ użytkownikowi z pamięci modelu.
 
 ---
 
-## 10. Czego tu celowo nie ma
+## 10. Samochód w firmie
+
+Progi ustawowe, niepodlegające corocznej waloryzacji — potrzebne w skillu `jdg-samochod`.
+
+| Pozycja | Wartość | Podstawa |
+| --- | --- | --- |
+| Próg wartości początkowej pojazdu decydujący o długości okresu korekty VAT | **15 000 zł** | art. 90b ust. 6 ustawy o VAT — do progu włącznie okres korekty wynosi 12 miesięcy, powyżej 60 miesięcy |
+| Stawka PCC od umowy kupna pojazdu od osoby prywatnej | **2%** wartości rynkowej | ustawa o PCC; deklaracja PCC-3 w terminie 14 dni od zawarcia umowy |
+| Zwolnienie z PCC dla sprzedaży rzeczy ruchomych o niskiej wartości | podstawa opodatkowania do **1 000 zł** | art. 9 pkt 6 ustawy o PCC |
+| Okres, po którym sprzedaż składnika wycofanego z działalności przestaje być przychodem z działalności | **6 lat** | art. 10 ust. 2 pkt 3 ustawy o PIT — liczone od pierwszego dnia miesiąca następującego po miesiącu wycofania |
+
+> ⚠️ **Do zweryfikowania:** żadnej z pozycji tej sekcji nie potwierdzono w źródle pierwotnym —
+> sprawdź brzmienie przepisów w ISAP przed podaniem kwoty użytkownikowi.
+
+Limit **150 000 zł** znany z rozliczeń samochodowych dotyczy **kosztów uzyskania przychodu**
+(amortyzacja, raty leasingowe, ubezpieczenie) i **nie ma zastosowania przy ryczałcie** ani przy
+odliczaniu VAT. Nie przenoś go do wyliczeń dla ryczałtowca.
+
+---
+
+## 11. Czego tu celowo nie ma
 
 - Odsetek za zwłokę i opłaty prolongacyjnej — zmieniają się w ciągu roku wraz ze stopą
   lombardową; sprawdzaj na bieżąco w kalkulatorze na podatki.gov.pl.

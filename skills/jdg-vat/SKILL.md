@@ -123,7 +123,8 @@ od rejestracji.
   samochodowe). Faktura musi mieć adnotację `mechanizm podzielonej płatności`.
 - **Samochód osobowy** — 50% VAT przy użytku mieszanym; 100% wymaga zgłoszenia **VAT-26**,
   ewidencji przebiegu i regulaminu wykluczającego użytek prywatny. Przy ryczałcie samochód nie
-  daje kosztów w PIT, więc jedyną korzyścią podatkową jest właśnie VAT.
+  daje kosztów w PIT, więc jedyną korzyścią podatkową jest właśnie VAT. Leasing, wykup, sprzedaż
+  auta i korekta odliczenia — `jdg-samochod`.
 - **Kasa fiskalna** — obowiązek wynika z przepisów o VAT i dotyczy także podatników zwolnionych
   z VAT; limit i wyłączenia w `jdg-parametry` oraz `jdg-ryczalt-ewidencja`.
 - **Ulga na złe długi w VAT** działa niezależnie od ulgi w podatku dochodowym — inne terminy

@@ -79,7 +79,8 @@ roboczy.
 | Pierwszy zakup SaaS/usługi z zagranicy | rejestracja VAT-UE, VAT-9M — `jdg-vat` |
 | Nowy rodzaj usługi w ofercie | ustal stawkę ryczałtu, dodaj kolumnę w ewidencji — `jdg-ryczalt-stawka` |
 | Zakup środka trwałego | wpis do wykazu ŚT i WNiP — `jdg-ryczalt-ewidencja` |
-| Sprzedaż firmowego sprzętu lub auta | przychód wg stawki 3% (ruchomości) |
+| Zakup samochodu, leasing albo wykup z leasingu | na ryczałcie brak kosztów; liczy się wyłącznie VAT — `jdg-samochod` |
+| Sprzedaż firmowego sprzętu lub auta | przychód wg stawki 3% (ruchomości); przy aucie także korekta VAT — `jdg-samochod` |
 | Pierwsza sprzedaż osobie fizycznej | sprawdź limit i obowiązek kasy fiskalnej |
 | Zatrudnienie pierwszej osoby | zgłoszenia ZUS, PIT-4R/PIT-11, PPK — **poza zakresem tej wersji projektu** |
 | Przekroczenie limitu 2 mln EUR | utrata prawa do ryczałtu **od roku następnego** |
