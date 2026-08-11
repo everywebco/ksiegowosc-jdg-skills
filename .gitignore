@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Dane robocze — nigdy nie commitujemy realnych danych podatkowych
+dane.json
+*.dane.json
+/robocze/
+/prywatne/
+
+.DS_Store
+.idea/
+.vscode/

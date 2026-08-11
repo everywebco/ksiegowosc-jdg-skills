@@ -1,0 +1,24 @@
+{
+  "name": "jdg-ryczalt",
+  "displayName": "JDG — ryczałt od przychodów ewidencjonowanych",
+  "version": "0.1.0",
+  "description": "Eksperymentalny zestaw skilli do samodzielnego prowadzenia jednoosobowej działalności gospodarczej na ryczałcie ewidencjonowanym: wybór stawki, ewidencja przychodów, wyliczenie podatku, składki ZUS, VAT, KSeF, PIT-28 i kalendarz obowiązków. Nie stanowi porady podatkowej.",
+  "author": {
+    "name": "everywebco",
+    "url": "https://github.com/everywebco"
+  },
+  "homepage": "https://github.com/everywebco/ksiegowosc-jdg-skills",
+  "repository": "https://github.com/everywebco/ksiegowosc-jdg-skills",
+  "license": "MIT",
+  "keywords": [
+    "ryczalt",
+    "jdg",
+    "ksiegowosc",
+    "podatki",
+    "zus",
+    "vat",
+    "ksef",
+    "pit-28",
+    "polska"
+  ]
+}
