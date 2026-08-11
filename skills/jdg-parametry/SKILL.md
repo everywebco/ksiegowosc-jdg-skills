@@ -1,6 +1,16 @@
 ---
 name: jdg-parametry
-description: Aktualne kwoty, limity i progi dla JDG w Polsce — limit ryczałtu, progi i kwoty składki zdrowotnej, składki ZUS (duży, preferencyjny, Mały ZUS Plus), minimalne i przeciętne wynagrodzenie, limit zwolnienia z VAT, limit kasy fiskalnej, terminy KSeF. Użyj zawsze, gdy w odpowiedzi ma paść konkretna kwota, próg lub limit — także wtedy, gdy pyta o to inny skill z tego pluginu. Wywołuj przy pytaniach typu "ile wynosi", "jaki jest limit", "jaki próg", "ile zapłacę ZUS".
+description: Aktualne kwoty, limity i progi dla JDG w Polsce — limit ryczałtu, progi i kwoty składki zdrowotnej, składki ZUS (duży, preferencyjny, Mały ZUS Plus), minimalne i przeciętne wynagrodzenie, limit zwolnienia z VAT, limit kasy fiskalnej, terminy KSeF. Użyj zawsze, gdy w odpowiedzi ma paść konkretna kwota, próg lub limit — także wtedy, gdy kwoty potrzebuje inny skill z tego zestawu. Wywołuj przy pytaniach typu "ile wynosi", "jaki jest limit", "jaki próg", "ile zapłacę ZUS".
+license: MIT
+compatibility: Dotyczy polskich przepisów podatkowo-składkowych w brzmieniu na rok 2026. Zgodny ze standardem Agent Skills — działa w dowolnym środowisku czytającym SKILL.md. Skille tego zestawu odwołują się do siebie nawzajem; zalecana instalacja całego kompletu.
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
 # Parametry podatkowo-składkowe JDG
@@ -9,7 +19,7 @@ description: Aktualne kwoty, limity i progi dla JDG w Polsce — limit ryczałtu
 > żadnej odpowiedzialności za skutki użycia tych treści. Każdą kwotę weryfikuj u źródła
 > i konsultuj z księgowym lub doradcą podatkowym.
 
-Ten skill jest **jedynym miejscem w pluginie, gdzie trzymamy liczby**. Pozostałe skille opisują
+Ten skill jest **jedynym miejscem w zestawie, gdzie trzymamy liczby**. Pozostałe skille opisują
 zasady i procedury, a po konkretne kwoty odsyłają tutaj. Dzięki temu coroczna aktualizacja to
 edycja jednego pliku.
 

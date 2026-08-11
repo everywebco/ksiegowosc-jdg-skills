@@ -1,6 +1,16 @@
 ---
 name: jdg-vat
 description: VAT w jednoosobowej działalności — zwolnienie podmiotowe i jego limit, wyłączenia ze zwolnienia (m.in. doradztwo, usługi prawnicze), rejestracja VAT-R, moment utraty zwolnienia i powrotu do niego, JPK_V7M i V7K, VAT-UE i informacje podsumowujące, import usług i odwrotne obciążenie (SaaS z zagranicy), miejsce świadczenia usług, biała lista, split payment, odliczanie VAT od samochodu. Użyj przy pytaniach "czy muszę być vatowcem", "limit VAT", "VAT od usług z zagranicy", "kupuję subskrypcję w USA", "faktura dla klienta z UE".
+license: MIT
+compatibility: Dotyczy polskich przepisów podatkowo-składkowych w brzmieniu na rok 2026. Zgodny ze standardem Agent Skills — działa w dowolnym środowisku czytającym SKILL.md. Skille tego zestawu odwołują się do siebie nawzajem; zalecana instalacja całego kompletu.
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
 # VAT w JDG

@@ -1,6 +1,16 @@
 ---
 name: jdg-ryczalt-podatek
 description: Wyliczenie i zapłata ryczałtu od przychodów ewidencjonowanych — podstawa opodatkowania, odliczenie składek społecznych i 50% składki zdrowotnej, podział odliczeń między stawki, rozliczenie miesięczne i kwartalne, terminy płatności, mikrorachunek podatkowy, ulga na złe długi, IKZE. Zawiera skrypt liczący. Użyj przy pytaniach "ile podatku zapłacę", "jak policzyć ryczałt", "co mogę odliczyć", "do kiedy zapłacić ryczałt", "kwartalnie czy miesięcznie".
+license: MIT
+compatibility: Dotyczy polskich przepisów podatkowo-składkowych w brzmieniu na rok 2026. Zgodny ze standardem Agent Skills — działa w dowolnym środowisku czytającym SKILL.md. Skille tego zestawu odwołują się do siebie nawzajem; zalecana instalacja całego kompletu. Skrypty w katalogu scripts/ wymagają Pythona 3.9+ (bez zależności zewnętrznych).
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
 # Wyliczenie i zapłata ryczałtu

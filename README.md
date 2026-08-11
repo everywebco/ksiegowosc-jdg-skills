@@ -1,8 +1,11 @@
 # ksiegowosc-jdg-skills
 
-Zestaw skilli dla [Claude Code](https://code.claude.com) wspierających **samodzielne prowadzenie
-jednoosobowej działalności gospodarczej (JDG) w Polsce**. Pierwsza wersja obejmuje wyłącznie
-**ryczałt od przychodów ewidencjonowanych**.
+Zestaw **skilli w otwartym standardzie [Agent Skills](https://agentskills.io)** wspierających
+**samodzielne prowadzenie jednoosobowej działalności gospodarczej (JDG) w Polsce**. Pierwsza
+wersja obejmuje wyłącznie **ryczałt od przychodów ewidencjonowanych**.
+
+Skille to zwykłe pliki `SKILL.md` — działają w każdym środowisku, które ten format czyta,
+a nie tylko w jednym narzędziu. Zobacz [Instalacja](#instalacja).
 
 ---
 
@@ -32,8 +35,6 @@ jednoosobowej działalności gospodarczej (JDG) w Polsce**. Pierwsza wersja obej
 
 ## Co jest w środku
 
-Plugin `jdg-ryczalt` zawiera 10 skilli:
-
 | Skill | Zakres |
 | --- | --- |
 | `jdg-kalendarz` | **punkt wejścia** — kalendarz obowiązków, zamknięcie miesiąca, terminy roczne |
@@ -47,35 +48,77 @@ Plugin `jdg-ryczalt` zawiera 10 skilli:
 | `jdg-vat` | zwolnienie podmiotowe, rejestracja, JPK_V7, import usług, VAT-UE |
 | `jdg-ryczalt-pit28` | rozliczenie roczne, ulgi dostępne i niedostępne, zamknięcie roku |
 
-Dwa skille zawierają skrypty liczące (Python 3, bez zależności zewnętrznych), z testami
-wewnętrznymi:
+Maszynowo czytelny indeks zestawu: [`skills.json`](skills.json).
 
-```bash
-python3 plugins/jdg-ryczalt/skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --self-test
-python3 plugins/jdg-ryczalt/skills/jdg-zus/scripts/skladka_zdrowotna.py --self-test
+### Układ repozytorium
+
 ```
+skills/<nazwa>/SKILL.md       treść skilla (frontmatter + instrukcje)
+skills/<nazwa>/references/    materiały doczytywane na żądanie
+skills/<nazwa>/scripts/       skrypty liczące (Python 3, bez zależności)
+skills.json                   indeks zestawu
+scripts/waliduj_skille.py     walidacja zgodności ze standardem
+scripts/zbuduj_paczki.py      budowanie archiwów .zip do dystrybucji
+.claude-plugin/               opcjonalne manifesty dla Claude Code
+```
+
+Katalog `skills/` jest **niezależny od narzędzia**. Wszystko, co dotyczy jednego konkretnego
+środowiska, siedzi w `.claude-plugin/` i można to zignorować.
 
 ## Instalacja
 
-### Jako plugin (zalecane)
+Skille używają wyłącznie sześciu pól frontmattera dopuszczonych przez standard Agent Skills
+(`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) i nie zawierają
+składni specyficznej dla żadnego narzędzia. Dzięki temu ten sam plik działa wszędzie.
 
-W Claude Code:
+### Dowolny agent czytający SKILL.md
+
+Skopiuj katalogi skilli tam, gdzie Twoje narzędzie ich szuka:
+
+```bash
+git clone https://github.com/everywebco/ksiegowosc-jdg-skills.git
+cp -r ksiegowosc-jdg-skills/skills/* <katalog-skilli-twojego-narzędzia>/
+```
+
+Typowe lokalizacje: `~/.claude/skills/` (globalnie), `.claude/skills/` (w projekcie),
+katalog wskazany w konfiguracji agenta.
+
+### Claude.ai, aplikacja Claude, Skills API
+
+Wgrywa się pojedyncze archiwa `.zip`. Zbuduj je:
+
+```bash
+python3 scripts/zbuduj_paczki.py
+```
+
+W katalogu `dist/` pojawi się `<nazwa-skilla>.zip` dla każdego skilla (format wymagany przy
+wgrywaniu: jeden katalog najwyższego poziomu z `SKILL.md` w środku) oraz
+`ksiegowosc-jdg-skills-<wersja>.zip` z kompletem.
+
+### Claude Code — jako plugin
 
 ```
 /plugin marketplace add everywebco/ksiegowosc-jdg-skills
 /plugin install jdg-ryczalt@ksiegowosc-jdg
 ```
 
-Aktualizacja: `/plugin marketplace update ksiegowosc-jdg`.
+Aktualizacja: `/plugin marketplace update ksiegowosc-jdg`. Wersja jednorazowa, bez instalacji:
+`claude --plugin-dir /ścieżka/do/ksiegowosc-jdg-skills`.
 
-### Przez skopiowanie skilli
+### Claude Agent SDK
+
+Wskaż katalog `skills/` w konfiguracji agenta albo skopiuj go do katalogu roboczego jako
+`.claude/skills/`.
+
+### Bez żadnego narzędzia
+
+`SKILL.md` to czytelny markdown. Można go po prostu przeczytać albo wkleić do rozmowy
+z dowolnym modelem jako kontekst. Skrypty w `scripts/` uruchamia się samodzielnie:
 
 ```bash
-git clone https://github.com/everywebco/ksiegowosc-jdg-skills.git
-cp -r ksiegowosc-jdg-skills/plugins/jdg-ryczalt/skills/* ~/.claude/skills/
+python3 skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --dane dane.json
+python3 skills/jdg-zus/scripts/skladka_zdrowotna.py --rok 2026 --przychody 25000 25000
 ```
-
-(Dla pojedynczego projektu: do `.claude/skills/` w katalogu projektu.)
 
 ## Jak z tego korzystać
 
@@ -87,12 +130,25 @@ Skille uruchamiają się same, gdy zadasz pytanie z ich zakresu. Przykłady:
 - „Kupiłem subskrypcję Figmy — mam jakieś obowiązki w VAT?"
 - „Przekroczyłem 60 000 zł przychodu, co ze składką zdrowotną?"
 
-Możesz też wywołać skill wprost, np. `/jdg-ryczalt:jdg-kalendarz`.
+**Instaluj cały komplet.** Skille odwołują się do siebie nawzajem — w szczególności wszystkie
+kwoty pochodzą z `jdg-parametry`, więc pojedynczy skill wyrwany z zestawu będzie odsyłał
+w próżnię.
 
 **Dobra praktyka:** proś o wskazanie podstawy prawnej i o to, czego model nie jest pewien.
 Skille są napisane tak, by sygnalizować kwestie sporne zamiast je wygładzać — jeśli dostajesz
 odpowiedź bez zastrzeżeń w temacie, który zastrzeżeń wymaga, potraktuj to jako sygnał
 ostrzegawczy.
+
+## Weryfikacja
+
+```bash
+python3 scripts/waliduj_skille.py                                          # zgodność ze standardem
+python3 skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --self-test   # testy wyliczeń
+python3 skills/jdg-zus/scripts/skladka_zdrowotna.py --self-test
+```
+
+Walidator sprawdza m.in., czy frontmatter nie wyszedł poza standard i czy w treści nie pojawiła
+się składnia działająca tylko w jednym narzędziu — czyli czy skille pozostają przenośne.
 
 ## Zakres i granice
 

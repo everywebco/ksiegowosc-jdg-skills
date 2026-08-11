@@ -30,43 +30,83 @@ księgi rachunkowe, zatrudnianie, IP Box, ceny transferowe, akcyza, cła.
 Skill, który trafia poza zakres, ma **powiedzieć to wprost**. Nie dopisujemy „przy okazji" treści
 o skali podatkowej do skilla o ryczałcie — od tego są osobne skille w roadmapie.
 
-## 3. Struktura repozytorium
+## 3. Przenośność — zasada nadrzędna struktury
+
+Skille są w otwartym standardzie **Agent Skills** i mają działać wszędzie: w Claude Code,
+po wgraniu na claude.ai, przez Skills API, w Agent SDK, w innych agentach i po prostu przy
+czytaniu przez człowieka. Z tego wynikają twarde reguły:
+
+- **Katalog `skills/` jest niezależny od narzędzia.** Nic, co dotyczy jednego konkretnego
+  środowiska, nie może tam trafić.
+- **Frontmatter tylko z sześciu pól standardu:** `name`, `description`, `license`,
+  `compatibility`, `metadata`, `allowed-tools`. Każde inne pole (np. `argument-hint`,
+  `disable-model-invocation`, `paths`) **wywala pakowanie i wgrywanie poza Claude Code
+  twardym błędem**, więc jest zakazane — nawet jeśli lokalnie działa.
+- **Zero składni specyficznej dla narzędzia w treści:** żadnego `${CLAUDE_PLUGIN_ROOT}`,
+  `$ARGUMENTS`, bloków wykonujących polecenia. Ścieżki do plików skilla podawaj względnie
+  (`scripts/…`, `references/…`).
+- **Frontmatter musi być poprawnym YAML-em.** Uwaga na `": "` wewnątrz `description` —
+  niecytowany dwukropek ze spacją łamie parsowanie. Zamiast `PIT-0: ulga…` pisz
+  `ulgi PIT-0 — …`.
+- **Manifesty dla konkretnych narzędzi trzymamy w `.claude-plugin/`**, poza `skills/`.
+  Dodanie wsparcia dla kolejnego środowiska = kolejny katalog manifestów, nigdy zmiana
+  w `skills/`.
+
+Walidator (`scripts/waliduj_skille.py`) pilnuje tych reguł mechanicznie. Jeśli musisz go
+obejść — to znak, że zmiana jest zła.
+
+### Struktura repozytorium
 
 ```
-.claude-plugin/marketplace.json     katalog marketplace (jeden wpis na plugin)
-plugins/
-  jdg-ryczalt/
-    .claude-plugin/plugin.json      manifest pluginu
-    skills/
-      <nazwa-skilla>/
-        SKILL.md                    treść główna (frontmatter + instrukcje)
-        references/*.md             materiał doczytywany na żądanie
-        scripts/*.py                skrypty liczące
-README.md                           opis, instalacja, zastrzeżenie
-KONTYNUACJA.md                      ten plik
-CLAUDE.md                           skrót zasad dla agentów pracujących w repo
+skills/
+  <nazwa-skilla>/
+    SKILL.md                    treść główna (frontmatter + instrukcje)
+    references/*.md             materiał doczytywany na żądanie
+    scripts/*.py                skrypty liczące
+skills.json                     maszynowo czytelny indeks (generowany)
+scripts/waliduj_skille.py       walidacja zgodności ze standardem
+scripts/zbuduj_paczki.py        archiwa .zip + regeneracja skills.json
+.claude-plugin/plugin.json      manifest pluginu Claude Code (plugin = katalog główny)
+.claude-plugin/marketplace.json katalog marketplace (source: "./")
+dist/                           wynik pakowania, poza repozytorium
+README.md                       opis, instalacja, zastrzeżenie
+KONTYNUACJA.md                  ten plik
+CLAUDE.md                       skrót zasad dla agentów pracujących w repo
 LICENSE
 ```
 
-Nowy plugin (np. `jdg-skala`) dodajesz jako **katalog w `plugins/` + wpis w
-`marketplace.json`**. Nie mieszaj form opodatkowania w jednym pluginie.
+Kolejny obszar tematyczny (np. skala podatkowa) dodajesz jako **nowe skille w `skills/`**
+z własnym prefiksem nazwy. Jeżeli miałby to być osobny plugin Claude Code — dopiero wtedy
+dochodzi katalog `plugins/` i wpis w `marketplace.json`. Nie mieszaj form opodatkowania
+w jednym skillu.
 
 ## 4. Konwencje pisania skilli
 
 ### Frontmatter
 
+Dokładnie ten zestaw pól, w tej kolejności:
+
 ```yaml
 ---
-name: jdg-cos-tam                 # kebab-case, prefiks jdg-, zgodny z nazwą katalogu
-description: >                    # po polsku, 1-3 zdania
-  Co skill obejmuje (konkretne pojęcia, nazwy formularzy, kwoty progowe jako słowa)
-  + kiedy go użyć, z frazami, jakimi realnie pyta użytkownik.
+name: jdg-cos-tam                 # kebab-case, prefiks jdg-, zgodny z nazwą katalogu, ≤64 znaki
+description: Co skill obejmuje… Użyj przy pytaniach „…".   # jedna linia, ≤1024 znaki
+license: MIT
+compatibility: Dotyczy polskich przepisów… Zgodny ze standardem Agent Skills…  # ≤500 znaków
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 ```
 
 Opis jest **jedynym sygnałem**, po którym model decyduje, czy sięgnąć po skill. Wypakuj w niego
 słowa kluczowe: nazwy formularzy (PIT-28, VAT-R, DRA, ZUS ZUA, VAT-9M), pojęcia (ewidencja
 przychodów, składka zdrowotna, mikrorachunek) i naturalne pytania („ile ZUS", „do kiedy PIT-28").
+Nie używaj w nim `": "` — łamie YAML.
 
 ### Treść
 
@@ -126,7 +166,7 @@ Nigdy nie „domykaj" wątpliwości, żeby odpowiedź brzmiała lepiej.
 ## 5. Coroczna aktualizacja — checklista na styczeń
 
 Pełna procedura z kolejnością zależności:
-`plugins/jdg-ryczalt/skills/jdg-parametry/references/zrodla.md`.
+`skills/jdg-parametry/references/zrodla.md`.
 
 Skrót:
 
@@ -136,13 +176,15 @@ Skrót:
    z IV kwartału (komunikat GUS, ok. 20 stycznia) → składka zdrowotna.
 3. Przejrzyj art. 12 ustawy o ryczałcie pod kątem zmian w stawkach.
 4. Sprawdź limity VAT, limit kasy fiskalnej, harmonogram KSeF.
-5. Zsynchronizuj `PRZECIETNE_WYNAGRODZENIE` w `skladka_zdrowotna.py`.
-6. Uruchom oba `--self-test`.
+5. Zsynchronizuj `PRZECIETNE_WYNAGRODZENIE` w `skladka_zdrowotna.py` oraz `rok-podatkowy`
+   w `compatibility`/`metadata` każdego SKILL.md.
+6. Uruchom komplet kontroli (patrz sekcja 6) i odśwież `skills.json`.
 7. W nagłówku pliku parametrów wpisz datę weryfikacji i **wymień pozycje, których nie udało się
    potwierdzić w źródle pierwotnym**.
 8. Przejrzyj skille pod kątem tez, które zmiana przepisów unieważniła.
-9. Podbij `version` w `plugin.json` i w `marketplace.json` (MINOR przy nowym roku, PATCH przy
-   poprawkach).
+9. Podbij `version` w `.claude-plugin/plugin.json` i `.claude-plugin/marketplace.json`
+   (MINOR przy nowym roku, PATCH przy poprawkach), a potem
+   `python3 scripts/zbuduj_paczki.py --tylko-indeks`, żeby `skills.json` to podchwycił.
 
 Stare pliki parametrów **zostawiamy** — są potrzebne do rozliczeń i korekt za lata poprzednie.
 
@@ -151,8 +193,18 @@ Stare pliki parametrów **zostawiamy** — są potrzebne do rozliczeń i korekt 
 1. Gałąź od domyślnej, nazwa opisowa.
 2. Jedna zmiana tematyczna na commit; komunikaty po polsku, w trybie rozkazującym
    („dodaj skill…", „zaktualizuj parametry na 2027").
-3. Przed pushem: `--self-test` obu skryptów + sprawdzenie, czy `marketplace.json`
-   i `plugin.json` parsują się jako JSON.
+3. Przed pushem uruchom komplet kontroli:
+
+   ```bash
+   python3 scripts/waliduj_skille.py
+   python3 skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --self-test
+   python3 skills/jdg-zus/scripts/skladka_zdrowotna.py --self-test
+   python3 scripts/zbuduj_paczki.py --tylko-indeks    # odświeża skills.json
+   python3 -c "import json;[json.load(open(p)) for p in ['.claude-plugin/marketplace.json','.claude-plugin/plugin.json','skills.json']];print('JSON OK')"
+   ```
+
+   Jeśli masz zainstalowane Claude Code, sprawdź też, czy plugin nadal się składa:
+   `claude --plugin-dir ./ plugin details jdg-ryczalt`.
 4. W opisie PR podaj **źródła** dla każdej tezy merytorycznej (link do ISAP, interpretacji,
    komunikatu).
 
@@ -176,8 +228,8 @@ Kolejność odzwierciedla użyteczność, nie trudność.
   dla usług IT.
 
 **Dalej:**
-- osobny plugin `jdg-skala-liniowy` (skala podatkowa i podatek liniowy, KPiR, koszty,
-  amortyzacja, IP Box),
+- osobny zestaw skilli `jdg-skala-*` / `jdg-liniowy-*` (skala podatkowa i podatek liniowy,
+  KPiR, koszty, amortyzacja, IP Box),
 - skill porównujący formy opodatkowania z rzetelnym rachunkiem łącznego obciążenia,
 - zatrudnianie (umowa o pracę, zlecenie, B2B, PIT-4R, PIT-11, PPK),
 - samochód w firmie, leasing, delegacje,

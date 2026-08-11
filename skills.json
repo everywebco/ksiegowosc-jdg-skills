@@ -1,0 +1,95 @@
+{
+  "nazwa": "ksiegowosc-jdg-skills",
+  "wersja": "0.2.0",
+  "standard": "agent-skills",
+  "jezyk": "pl",
+  "jurysdykcja": "PL",
+  "rok_podatkowy": 2026,
+  "status": "eksperymentalny",
+  "licencja": "MIT",
+  "repozytorium": "https://github.com/everywebco/ksiegowosc-jdg-skills",
+  "zastrzezenie": "Projekt eksperymentalny. Treści nie stanowią porady podatkowej, prawnej ani księgowej. Autorzy nie ponoszą odpowiedzialności za skutki użycia. Weryfikuj u księgowego lub doradcy podatkowego.",
+  "punkt_wejscia": "jdg-kalendarz",
+  "skille": [
+    {
+      "nazwa": "jdg-faktury-ksef",
+      "sciezka": "skills/jdg-faktury-ksef",
+      "opis": "Faktury w JDG i Krajowy System e-Faktur (KSeF) — obowiązkowe elementy faktury, faktura od podatnika zwolnionego z VAT, numeracja, terminy wystawienia, faktury zaliczkowe i korygujące, harmonogram obowiązku KSeF, nadawanie uprawnień (ZAW-FA, token), tryb offline i awaria, numer KSeF, kod QR, faktury zagraniczne i konsumenckie. Użyj przy pytaniach \"jak wystawić fakturę\", \"co musi być na fakturze\", \"od kiedy KSeF\", \"czy muszę mieć KSeF na ryczałcie\", \"faktura bez VAT\".",
+      "licencja": "MIT",
+      "ma_skrypty": false,
+      "ma_materialy": false
+    },
+    {
+      "nazwa": "jdg-kalendarz",
+      "sciezka": "skills/jdg-kalendarz",
+      "opis": "Kalendarz obowiązków JDG na ryczałcie i procedura zamknięcia miesiąca — co zrobić do 20. i do 25. dnia miesiąca, comiesięczna lista kontrolna (faktury, ewidencja, składka zdrowotna, ryczałt, DRA, JPK_V7), kalendarz roczny (styczeń, luty, kwiecień, maj, grudzień), przypomnienia i automatyzacja. Użyj przy pytaniach \"co muszę zrobić w tym miesiącu\", \"jakie mam terminy\", \"zamknięcie miesiąca\", \"checklist księgowy\", a także jako punkt startowy, gdy użytkownik nie wie, od czego zacząć.",
+      "licencja": "MIT",
+      "ma_skrypty": false,
+      "ma_materialy": false
+    },
+    {
+      "nazwa": "jdg-parametry",
+      "sciezka": "skills/jdg-parametry",
+      "opis": "Aktualne kwoty, limity i progi dla JDG w Polsce — limit ryczałtu, progi i kwoty składki zdrowotnej, składki ZUS (duży, preferencyjny, Mały ZUS Plus), minimalne i przeciętne wynagrodzenie, limit zwolnienia z VAT, limit kasy fiskalnej, terminy KSeF. Użyj zawsze, gdy w odpowiedzi ma paść konkretna kwota, próg lub limit — także wtedy, gdy kwoty potrzebuje inny skill z tego zestawu. Wywołuj przy pytaniach typu \"ile wynosi\", \"jaki jest limit\", \"jaki próg\", \"ile zapłacę ZUS\".",
+      "licencja": "MIT",
+      "ma_skrypty": false,
+      "ma_materialy": true
+    },
+    {
+      "nazwa": "jdg-ryczalt-ewidencja",
+      "sciezka": "skills/jdg-ryczalt-ewidencja",
+      "opis": "Prowadzenie ewidencji przychodów na ryczałcie ewidencjonowanym — co i kiedy zapisać, moment powstania przychodu, zaliczki i przedpłaty, faktury w walucie obcej i kurs NBP, korekty i faktury korygujące, wykaz środków trwałych i WNiP, przechowywanie dokumentacji, kasa fiskalna. Użyj przy pytaniach \"jak zaksięgować\", \"kiedy powstaje przychód\", \"jak ująć zaliczkę / korektę / fakturę w euro\", \"co muszę prowadzić na ryczałcie\".",
+      "licencja": "MIT",
+      "ma_skrypty": false,
+      "ma_materialy": false
+    },
+    {
+      "nazwa": "jdg-ryczalt-pit28",
+      "sciezka": "skills/jdg-ryczalt-pit28",
+      "opis": "Roczne rozliczenie ryczałtu — zeznanie PIT-28, terminy złożenia i zapłaty, załączniki PIT/O i PIT/D, ulgi dostępne i niedostępne na ryczałcie (brak ulgi na dzieci i wspólnego rozliczenia, dostępne ulgi PIT-0 — na powrót, dla rodzin 4+, dla seniora), przekazanie 1,5% dla OPP, korekta zeznania, roczne rozliczenie składki zdrowotnej, zamknięcie roku podatkowego. Użyj przy pytaniach \"jak rozliczyć PIT-28\", \"do kiedy PIT-28\", \"jakie ulgi na ryczałcie\", \"czy rozliczę się z małżonkiem\", \"ulga na dziecko na ryczałcie\".",
+      "licencja": "MIT",
+      "ma_skrypty": false,
+      "ma_materialy": false
+    },
+    {
+      "nazwa": "jdg-ryczalt-podatek",
+      "sciezka": "skills/jdg-ryczalt-podatek",
+      "opis": "Wyliczenie i zapłata ryczałtu od przychodów ewidencjonowanych — podstawa opodatkowania, odliczenie składek społecznych i 50% składki zdrowotnej, podział odliczeń między stawki, rozliczenie miesięczne i kwartalne, terminy płatności, mikrorachunek podatkowy, ulga na złe długi, IKZE. Zawiera skrypt liczący. Użyj przy pytaniach \"ile podatku zapłacę\", \"jak policzyć ryczałt\", \"co mogę odliczyć\", \"do kiedy zapłacić ryczałt\", \"kwartalnie czy miesięcznie\".",
+      "licencja": "MIT",
+      "ma_skrypty": true,
+      "ma_materialy": false
+    },
+    {
+      "nazwa": "jdg-ryczalt-start",
+      "sciezka": "skills/jdg-ryczalt-start",
+      "opis": "Założenie JDG i wybór ryczałtu ewidencjonowanego jako formy opodatkowania — wpis do CEIDG, PKD, zgłoszenie do ZUS, terminy złożenia oświadczenia o wyborze ryczałtu, warunki i wyłączenia (limit 2 mln EUR, art. 8, zasada byłego pracodawcy), zmiana formy opodatkowania na kolejny rok, ocena czy ryczałt się opłaca. Użyj przy pytaniach o zakładanie firmy, \"chcę przejść na ryczałt\", \"czy mogę być na ryczałcie\", \"do kiedy mogę zmienić formę opodatkowania\".",
+      "licencja": "MIT",
+      "ma_skrypty": false,
+      "ma_materialy": false
+    },
+    {
+      "nazwa": "jdg-ryczalt-stawka",
+      "sciezka": "skills/jdg-ryczalt-stawka",
+      "opis": "Ustalenie właściwej stawki ryczałtu ewidencjonowanego dla konkretnej usługi lub działalności — 17%, 15%, 14%, 12,5%, 12%, 10%, 8,5%, 5,5%, 3%, 2%. Obejmuje mapowanie czynności na PKWiU, przypadki wielu stawek jednocześnie, wolne zawody, usługi IT i programistyczne, najem, handel oraz procedurę wniosku o interpretację indywidualną i opinię GUS. Użyj przy pytaniach \"jaka stawka ryczałtu\", \"12 czy 8,5 procent\", \"ile procent ryczałtu dla programisty / marketingu / budowlanki\".",
+      "licencja": "MIT",
+      "ma_skrypty": false,
+      "ma_materialy": true
+    },
+    {
+      "nazwa": "jdg-vat",
+      "sciezka": "skills/jdg-vat",
+      "opis": "VAT w jednoosobowej działalności — zwolnienie podmiotowe i jego limit, wyłączenia ze zwolnienia (m.in. doradztwo, usługi prawnicze), rejestracja VAT-R, moment utraty zwolnienia i powrotu do niego, JPK_V7M i V7K, VAT-UE i informacje podsumowujące, import usług i odwrotne obciążenie (SaaS z zagranicy), miejsce świadczenia usług, biała lista, split payment, odliczanie VAT od samochodu. Użyj przy pytaniach \"czy muszę być vatowcem\", \"limit VAT\", \"VAT od usług z zagranicy\", \"kupuję subskrypcję w USA\", \"faktura dla klienta z UE\".",
+      "licencja": "MIT",
+      "ma_skrypty": false,
+      "ma_materialy": false
+    },
+    {
+      "nazwa": "jdg-zus",
+      "sciezka": "skills/jdg-zus",
+      "opis": "Składki ZUS przedsiębiorcy na JDG — zgłoszenie ZUA/ZZA, ulga na start, składki preferencyjne, Mały ZUS Plus, duży ZUS, wakacje składkowe, chorobowe i zasiłki, składka zdrowotna ryczałtowca (progi przychodu, forma uproszczona, rozliczenie roczne), deklaracja DRA i terminy płatności, zbieg tytułów przy etacie. Zawiera skrypt liczący składkę zdrowotną. Użyj przy pytaniach \"ile ZUS\", \"jaka składka zdrowotna\", \"ulga na start\", \"mały ZUS plus\", \"czy muszę płacić ZUS przy etacie\".",
+      "licencja": "MIT",
+      "ma_skrypty": true,
+      "ma_materialy": false
+    }
+  ]
+}

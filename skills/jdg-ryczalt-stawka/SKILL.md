@@ -1,6 +1,16 @@
 ---
 name: jdg-ryczalt-stawka
 description: Ustalenie właściwej stawki ryczałtu ewidencjonowanego dla konkretnej usługi lub działalności — 17%, 15%, 14%, 12,5%, 12%, 10%, 8,5%, 5,5%, 3%, 2%. Obejmuje mapowanie czynności na PKWiU, przypadki wielu stawek jednocześnie, wolne zawody, usługi IT i programistyczne, najem, handel oraz procedurę wniosku o interpretację indywidualną i opinię GUS. Użyj przy pytaniach "jaka stawka ryczałtu", "12 czy 8,5 procent", "ile procent ryczałtu dla programisty / marketingu / budowlanki".
+license: MIT
+compatibility: Dotyczy polskich przepisów podatkowo-składkowych w brzmieniu na rok 2026. Zgodny ze standardem Agent Skills — działa w dowolnym środowisku czytającym SKILL.md. Skille tego zestawu odwołują się do siebie nawzajem; zalecana instalacja całego kompletu.
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
 # Ustalenie stawki ryczałtu

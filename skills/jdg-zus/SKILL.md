@@ -1,6 +1,16 @@
 ---
 name: jdg-zus
 description: Składki ZUS przedsiębiorcy na JDG — zgłoszenie ZUA/ZZA, ulga na start, składki preferencyjne, Mały ZUS Plus, duży ZUS, wakacje składkowe, chorobowe i zasiłki, składka zdrowotna ryczałtowca (progi przychodu, forma uproszczona, rozliczenie roczne), deklaracja DRA i terminy płatności, zbieg tytułów przy etacie. Zawiera skrypt liczący składkę zdrowotną. Użyj przy pytaniach "ile ZUS", "jaka składka zdrowotna", "ulga na start", "mały ZUS plus", "czy muszę płacić ZUS przy etacie".
+license: MIT
+compatibility: Dotyczy polskich przepisów podatkowo-składkowych w brzmieniu na rok 2026. Zgodny ze standardem Agent Skills — działa w dowolnym środowisku czytającym SKILL.md. Skille tego zestawu odwołują się do siebie nawzajem; zalecana instalacja całego kompletu. Skrypty w katalogu scripts/ wymagają Pythona 3.9+ (bez zależności zewnętrznych).
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
 # Składki ZUS przy JDG na ryczałcie

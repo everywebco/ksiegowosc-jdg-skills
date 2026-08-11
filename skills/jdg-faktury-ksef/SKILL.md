@@ -1,6 +1,16 @@
 ---
 name: jdg-faktury-ksef
 description: Faktury w JDG i Krajowy System e-Faktur (KSeF) — obowiązkowe elementy faktury, faktura od podatnika zwolnionego z VAT, numeracja, terminy wystawienia, faktury zaliczkowe i korygujące, harmonogram obowiązku KSeF, nadawanie uprawnień (ZAW-FA, token), tryb offline i awaria, numer KSeF, kod QR, faktury zagraniczne i konsumenckie. Użyj przy pytaniach "jak wystawić fakturę", "co musi być na fakturze", "od kiedy KSeF", "czy muszę mieć KSeF na ryczałcie", "faktura bez VAT".
+license: MIT
+compatibility: Dotyczy polskich przepisów podatkowo-składkowych w brzmieniu na rok 2026. Zgodny ze standardem Agent Skills — działa w dowolnym środowisku czytającym SKILL.md. Skille tego zestawu odwołują się do siebie nawzajem; zalecana instalacja całego kompletu.
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
 # Faktury i KSeF

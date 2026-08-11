@@ -1,6 +1,16 @@
 ---
 name: jdg-kalendarz
 description: Kalendarz obowiązków JDG na ryczałcie i procedura zamknięcia miesiąca — co zrobić do 20. i do 25. dnia miesiąca, comiesięczna lista kontrolna (faktury, ewidencja, składka zdrowotna, ryczałt, DRA, JPK_V7), kalendarz roczny (styczeń, luty, kwiecień, maj, grudzień), przypomnienia i automatyzacja. Użyj przy pytaniach "co muszę zrobić w tym miesiącu", "jakie mam terminy", "zamknięcie miesiąca", "checklist księgowy", a także jako punkt startowy, gdy użytkownik nie wie, od czego zacząć.
+license: MIT
+compatibility: Dotyczy polskich przepisów podatkowo-składkowych w brzmieniu na rok 2026. Zgodny ze standardem Agent Skills — działa w dowolnym środowisku czytającym SKILL.md. Skille tego zestawu odwołują się do siebie nawzajem; zalecana instalacja całego kompletu.
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
 # Kalendarz i rutyna obowiązków

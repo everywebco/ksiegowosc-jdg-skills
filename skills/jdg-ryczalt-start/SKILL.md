@@ -1,6 +1,16 @@
 ---
 name: jdg-ryczalt-start
 description: Założenie JDG i wybór ryczałtu ewidencjonowanego jako formy opodatkowania — wpis do CEIDG, PKD, zgłoszenie do ZUS, terminy złożenia oświadczenia o wyborze ryczałtu, warunki i wyłączenia (limit 2 mln EUR, art. 8, zasada byłego pracodawcy), zmiana formy opodatkowania na kolejny rok, ocena czy ryczałt się opłaca. Użyj przy pytaniach o zakładanie firmy, "chcę przejść na ryczałt", "czy mogę być na ryczałcie", "do kiedy mogę zmienić formę opodatkowania".
+license: MIT
+compatibility: Dotyczy polskich przepisów podatkowo-składkowych w brzmieniu na rok 2026. Zgodny ze standardem Agent Skills — działa w dowolnym środowisku czytającym SKILL.md. Skille tego zestawu odwołują się do siebie nawzajem; zalecana instalacja całego kompletu.
+metadata:
+  jezyk: pl
+  jurysdykcja: PL
+  rok-podatkowy: "2026"
+  zakres: jdg-ryczalt
+  status: eksperymentalny
+  wersja: "0.2.0"
+  repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
 # Start na ryczałcie: założenie JDG i wybór formy opodatkowania

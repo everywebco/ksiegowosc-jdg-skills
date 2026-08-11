@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Eksperymentalne skille do prowadzenia jednoosobowej działalności gospodarczej w Polsce.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "jdg-ryczalt",
-      "source": "./plugins/jdg-ryczalt",
+      "source": "./",
       "description": "Ryczałt od przychodów ewidencjonowanych w JDG: wybór stawki, ewidencja przychodów, podatek, ZUS, VAT, KSeF, PIT-28, kalendarz obowiązków.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "everywebco"
       },
