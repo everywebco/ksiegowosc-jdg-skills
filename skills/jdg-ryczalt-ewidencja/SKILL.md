@@ -9,7 +9,7 @@ metadata:
   rok-podatkowy: "2026"
   zakres: jdg-ryczalt
   status: eksperymentalny
-  wersja: "0.3.0"
+  wersja: "0.4.0"
   repozytorium: https://github.com/everywebco/ksiegowosc-jdg-skills
 ---
 
@@ -86,7 +86,7 @@ Przypadki szczególne:
 | Media (energia, gaz, woda) | ostatni dzień okresu rozliczeniowego |
 | **Zaliczka / przedpłata** na poczet przyszłej usługi | co do zasady **nie jest przychodem** w momencie otrzymania — przychód powstaje dopiero przy wykonaniu usługi. Wyjątek: zaliczka zaewidencjonowana na kasie fiskalnej |
 | Odsetki od firmowego rachunku | w dacie otrzymania (stawka 3%) |
-| Sprzedaż środka trwałego | zasady ogólne; stawka 3% (ruchomości) lub 10% (nieruchomości) |
+| Sprzedaż środka trwałego | zasady ogólne; stawka 3% (ruchomości) lub 10% (nieruchomości); dla samochodu — `jdg-samochod` |
 | Umorzone lub przedawnione zobowiązania, otrzymane odszkodowania | w dacie zdarzenia |
 
 Uwaga: zaliczka udokumentowana **fakturą zaliczkową** nadal nie tworzy przychodu w PIT

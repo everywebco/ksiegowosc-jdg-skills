@@ -200,6 +200,7 @@ Stare pliki parametrów **zostawiamy** — są potrzebne do rozliczeń i korekt 
    python3 skills/jdg-ryczalt-podatek/scripts/oblicz_ryczalt.py --self-test
    python3 skills/jdg-zus/scripts/skladka_zdrowotna.py --self-test
    python3 skills/jdg-kontrola/scripts/oblicz_terminy.py --self-test
+   python3 skills/jdg-samochod/scripts/korekta_vat.py --self-test
    python3 scripts/zbuduj_paczki.py --tylko-indeks    # odświeża skills.json
    python3 -c "import json;[json.load(open(p)) for p in ['.claude-plugin/marketplace.json','.claude-plugin/plugin.json','skills.json']];print('JSON OK')"
    ```
@@ -231,16 +232,21 @@ Kolejność odzwierciedla użyteczność, nie trudność.
 
 **Zrobione:**
 - `jdg-kontrola` — czynności sprawdzające, kontrola podatkowa i celno-skarbowa, czynny żal,
-  przedawnienie, terminy (skrypt `oblicz_terminy.py`).
+  przedawnienie, terminy (skrypt `oblicz_terminy.py`),
+- `jdg-samochod` — samochód i podróże służbowe przy braku kosztów, VAT 50/100%, leasing i wykup,
+  sprzedaż i wycofanie pojazdu, korekta VAT z art. 90b (skrypt `korekta_vat.py`).
 
 **Dalej:**
 - osobny zestaw skilli `jdg-skala-*` / `jdg-liniowy-*` (skala podatkowa i podatek liniowy,
   KPiR, koszty, amortyzacja, IP Box),
 - skill porównujący formy opodatkowania z rzetelnym rachunkiem łącznego obciążenia,
 - zatrudnianie (umowa o pracę, zlecenie, B2B, PIT-4R, PIT-11, PPK),
-- samochód w firmie, leasing, delegacje,
 - rozliczenia z zagranicą szerzej: OSS, eksport usług, certyfikaty rezydencji, podatek
   u źródła.
+
+Do domknięcia w `jdg-samochod`: potwierdzenie w źródle pierwotnym, czy przychód ze sprzedaży
+środka trwałego wchodzi do podstawy składki zdrowotnej ryczałtowca, oraz sposobu liczenia
+„pozostałego okresu korekty" z art. 90b (miesiąc zmiany).
 
 **Świadomie odrzucone:**
 - generowanie gotowych deklaracji i plików JPK — zbyt duże ryzyko przy zerowej kontroli
